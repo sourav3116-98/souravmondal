@@ -1,0 +1,1082 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sourav Mondal — UI/UX &amp; Graphic Designer</title>
+<meta name="description" content="Sourav Mondal — UI/UX &amp; Graphic Designer based in Kolkata, India. Crafting intuitive interfaces and bold visual identities." />
+
+<!-- ============ FONTS ============ -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* ======================================================================
+   DESIGN TOKENS
+   ====================================================================== */
+:root{
+  --bg:      #ECEAE4;   /* warm off-white canvas */
+  --fg:      #1c1d20;   /* near-black ink */
+  --fg-dim:  #6f6f6a;   /* muted text */
+  --line:    rgba(28,29,32,.16);
+  --panel:   #1c1d20;   /* dark panels (menu, footer) */
+  --dark-fg: #f4f1ea;
+  --accent:  #E8552D;   /* vivid vermillion */
+  --ease:    cubic-bezier(.19,1,.22,1);
+  --pad:     clamp(1.4rem,4.5vw,5rem);
+}
+
+/* ======================================================================
+   RESET
+   ====================================================================== */
+*,*::before,*::after{ margin:0; padding:0; box-sizing:border-box; }
+html{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:"Archivo",system-ui,sans-serif;
+  font-weight:400;
+  line-height:1.3;
+  overflow-x:hidden;
+}
+img{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; background:none; border:none; cursor:pointer; color:inherit; }
+::selection{ background:var(--accent); color:#fff; }
+
+/* Lenis */
+html.lenis, html.lenis body{ height:auto; }
+.lenis.lenis-smooth{ scroll-behavior:auto !important; }
+.lenis.lenis-stopped{ overflow:clip; }
+
+/* ======================================================================
+   TYPOGRAPHY HELPERS
+   ====================================================================== */
+.mono{
+  font-family:"JetBrains Mono",monospace;
+  font-size:.68rem;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:var(--fg-dim);
+  font-weight:400;
+}
+.eyebrow{ display:inline-block; }
+
+h1,h2,h3{ font-weight:600; letter-spacing:-.02em; line-height:.98; }
+
+/* clip-mask reveal wrapper */
+.reveal-line{ display:block; overflow:hidden; }
+.reveal-line > span{ display:block; will-change:transform; }
+.word-wrap{ display:inline-block; overflow:hidden; vertical-align:top; }
+.word-wrap > span{ display:inline-block; will-change:transform; }
+
+/* ======================================================================
+   PRELOADER
+   ====================================================================== */
+.preloader{
+  position:fixed; inset:0; z-index:9999;
+  background:var(--panel); color:var(--dark-fg);
+  display:flex; align-items:center; justify-content:center;
+}
+.preloader__greet{
+  font-size:clamp(2rem,7vw,4.5rem); font-weight:500;
+  display:flex; align-items:center; gap:.7rem;
+  opacity:0;
+}
+.preloader__greet::before{
+  content:""; width:.7rem; height:.7rem; border-radius:50%;
+  background:var(--accent); display:inline-block;
+}
+.preloader__bar{
+  position:absolute; left:var(--pad); right:var(--pad); bottom:2.4rem;
+  height:1px; background:rgba(244,241,234,.22);
+}
+.preloader__bar span{
+  position:absolute; inset:0; transform-origin:left; transform:scaleX(0);
+  background:var(--dark-fg);
+}
+.preloader__count{
+  position:absolute; right:var(--pad); bottom:3rem;
+  font-family:"JetBrains Mono",monospace;
+  font-size:clamp(3rem,12vw,8rem); font-weight:400;
+  line-height:1; letter-spacing:-.04em;
+}
+
+/* ======================================================================
+   HEADER
+   ====================================================================== */
+.header{
+  position:fixed; top:0; left:0; width:100%; z-index:600;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1.5rem var(--pad);
+  mix-blend-mode:difference; color:#fff;
+}
+.header a, .header button{ color:#fff; }
+.header__brand{ font-weight:600; font-size:1rem; letter-spacing:-.01em; }
+.header__brand small{ display:block; font-weight:400; font-size:.66rem; opacity:.7; letter-spacing:.02em; }
+.header__nav{ display:flex; align-items:center; gap:2.2rem; }
+.header__links{ display:flex; gap:1.6rem; }
+.header__links a{ font-size:.95rem; position:relative; }
+.header__links a::after{
+  content:""; position:absolute; left:0; bottom:-3px; width:100%; height:1px;
+  background:currentColor; transform:scaleX(0); transform-origin:right;
+  transition:transform .4s var(--ease);
+}
+.header__links a:hover::after{ transform:scaleX(1); transform-origin:left; }
+.menu-btn{ display:flex; align-items:center; gap:.55rem; font-size:.95rem; }
+.menu-btn i{
+  width:10px; height:10px; border-radius:50%; background:var(--accent);
+  display:inline-block; transition:transform .4s var(--ease);
+}
+.menu-btn:hover i{ transform:scale(1.4); }
+@media(max-width:760px){
+  .header__links{ display:none; }
+  .header__brand small{ display:none; }
+}
+
+/* ======================================================================
+   MENU OVERLAY
+   ====================================================================== */
+.menu{
+  position:fixed; inset:0; z-index:590;
+  background:var(--panel); color:var(--dark-fg);
+  clip-path:inset(0 0 100% 0);
+  display:grid; grid-template-rows:1fr auto;
+  padding:clamp(6rem,14vh,10rem) var(--pad) 2.6rem;
+  pointer-events:none;
+}
+.menu.is-open{ pointer-events:auto; }
+.menu__nav{ display:flex; flex-direction:column; justify-content:center; gap:.2rem; }
+.menu__nav a{
+  font-size:clamp(2.6rem,9vw,6rem); font-weight:500; line-height:1.05;
+  letter-spacing:-.02em; width:max-content;
+  display:flex; align-items:baseline; gap:1rem;
+}
+.menu__nav a span.num{ font-family:"JetBrains Mono",monospace; font-size:.9rem; color:var(--fg-dim); }
+.menu__nav a .u{ display:block; overflow:hidden; }
+.menu__nav a .u > span{ display:block; }
+.menu__foot{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  gap:2rem; flex-wrap:wrap;
+  border-top:1px solid rgba(244,241,234,.16); padding-top:1.6rem;
+}
+.menu__socials{ display:flex; gap:1.4rem; flex-wrap:wrap; }
+.menu__socials a{ font-size:.95rem; position:relative; opacity:.85; }
+.menu__socials a:hover{ opacity:1; }
+.menu__located{ text-align:right; }
+.menu__located .mono{ color:rgba(244,241,234,.55); }
+.menu__located p{ font-size:1.05rem; margin-top:.35rem; }
+
+/* ======================================================================
+   HERO
+   ====================================================================== */
+.hero{
+  position:relative; height:100svh; min-height:600px; overflow:hidden;
+  background:var(--bg) url("images/sourav-profile-pic.webp") center/cover no-repeat;
+}
+.hero__inner{
+  position:absolute; left:var(--pad); top:50%; transform:translateY(-54%); z-index:4;
+}
+.hero__eyebrow{ display:block; margin-bottom:1.1rem; color:rgba(244,241,234,.7); }
+.hero__headline{
+  font-size:clamp(3.4rem,15vw,15rem); font-weight:600;
+  letter-spacing:-.03em; line-height:.86; color:#ffffff;
+}
+.hero__headline .reveal-line{ display:block; }
+.hero__pill{
+  position:absolute; left:var(--pad); top:26%; z-index:5;
+  background:var(--panel); color:var(--dark-fg);
+  font-size:.8rem; padding:.55rem 1rem; border-radius:2rem;
+  display:flex; align-items:center; gap:.5rem;
+}
+.hero__pill i{ width:7px; height:7px; border-radius:50%; background:var(--accent); }
+.hero__role{
+  position:absolute; right:var(--pad); top:26%; z-index:5;
+  text-align:right; color:var(--dark-fg);
+}
+.hero__role .mono{ color:rgba(244,241,234,.65); }
+.hero__role strong{
+  display:block; font-size:clamp(1.4rem,3vw,2.4rem); font-weight:500;
+  line-height:1; letter-spacing:-.02em; margin-top:.3rem;
+}
+.hero__cv{
+  position:absolute; left:var(--pad); bottom:16%; z-index:6;
+  background:var(--accent); color:#fff; font-weight:500;
+  padding:.75rem 1.4rem; border-radius:2rem; font-size:.92rem;
+  display:flex; align-items:center; gap:.6rem;
+  box-shadow:0 10px 26px -10px rgba(232,85,45,.7);
+  transition:background .35s var(--ease), color .35s var(--ease), transform .35s var(--ease);
+}
+.hero__cv i{ width:8px; height:8px; border-radius:50%; background:#fff; transition:transform .35s var(--ease); }
+.hero__cv:hover{ background:var(--fg); color:#fff; transform:translateY(-2px); }
+.hero__cv:hover i{ background:var(--accent); transform:scale(1.4); }
+.hero__scroll{
+  position:absolute; right:var(--pad); bottom:16%; z-index:6;
+  color:var(--dark-fg); display:flex; flex-direction:column; align-items:center; gap:.4rem;
+}
+.hero__scroll .mono{ color:rgba(244,241,234,.65); }
+.hero__scroll svg{ width:20px; height:34px; }
+.hero__scroll .arrow{ animation:bob 1.6s var(--ease) infinite; }
+@keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(6px);} }
+
+.hero__marquee{
+  position:absolute; left:0; bottom:-1.2vw; width:100%; z-index:6;
+  white-space:nowrap; overflow:hidden;
+  color:var(--fg); pointer-events:none;
+}
+.hero__marquee .track{ display:inline-flex; will-change:transform; }
+.hero__marquee span{
+  font-size:13vw; font-weight:700; letter-spacing:-.02em; line-height:1;
+  padding-right:.15em; color:#ffffff;
+}
+.hero__marquee .star{ color:var(--accent); }
+@media(min-width:761px){
+  .hero__cv{ bottom:calc(16% + 100px); }
+}
+@media(max-width:760px){
+  .hero__inner{ top:44%; }
+  .hero__pill{ top:15%; }
+  .hero__role{ top:9%; }
+  .hero__cv,.hero__scroll{ bottom:18%; }
+}
+
+/* ======================================================================
+   SECTION SHELL
+   ====================================================================== */
+section{ padding:clamp(6rem,14vh,11rem) var(--pad); position:relative; }
+.section-head{ display:flex; gap:.6rem; align-items:baseline; margin-bottom:2.6rem; }
+.section-head .idx{ font-family:"JetBrains Mono",monospace; font-size:.68rem; color:var(--fg-dim); }
+
+/* ABOUT */
+.about__statement{
+  font-size:clamp(1.9rem,5.2vw,4.2rem); font-weight:500; line-height:1.05;
+  letter-spacing:-.02em; max-width:20ch;
+}
+.about__statement em{ font-style:italic; font-weight:400; color:var(--fg-dim); }
+.about__grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:3rem;
+  margin-top:3.5rem; align-items:end;
+}
+.about__bio{ font-size:1.05rem; line-height:1.55; max-width:46ch; color:#3a3b3d; }
+.about__bio + .about__bio{ margin-top:1rem; }
+.pill-btn{
+  display:inline-flex; align-items:center; gap:.6rem;
+  border:1px solid var(--line); border-radius:2rem;
+  padding:.7rem 1.3rem; font-size:.92rem; width:max-content;
+  transition:background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease);
+}
+.pill-btn i{ width:8px; height:8px; border-radius:50%; background:var(--accent); transition:transform .35s var(--ease); }
+.pill-btn:hover{ background:var(--fg); color:var(--bg); border-color:var(--fg); }
+.pill-btn:hover i{ transform:scale(1.5); }
+@media(max-width:760px){ .about__grid{ grid-template-columns:1fr; gap:2rem; } }
+
+/* TOOLS */
+.tools{ border-top:1px solid var(--line); }
+.tools__row{
+  display:grid; grid-template-columns:minmax(180px,240px) 1fr; gap:2rem;
+  padding:2.2rem 0; border-bottom:1px solid var(--line); align-items:start;
+}
+.tools__cat{ font-size:1.1rem; font-weight:500; }
+.tools__cat .mono{ display:block; margin-top:.35rem; }
+.tools__tags{ display:flex; flex-wrap:wrap; gap:.7rem; }
+.tag{
+  border:1px solid var(--line); border-radius:2rem;
+  padding:.5rem 1.05rem; font-size:.92rem;
+  transition:transform .35s var(--ease), background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease);
+}
+.tag:hover{ background:var(--fg); color:var(--bg); border-color:var(--fg); transform:translateY(-4px); }
+@media(max-width:760px){ .tools__row{ grid-template-columns:1fr; gap:1rem; } }
+
+/* WORK — masonry grid of real design images */
+.work{ border-top:1px solid var(--line); }
+.work__grid{
+  columns:4; column-gap:1.1rem; margin-top:1rem;
+}
+.work__item{
+  display:block; break-inside:avoid; margin-bottom:1.1rem;
+  border-radius:10px; overflow:hidden; background:#dcd9d2;
+  position:relative; will-change:transform;
+}
+.work__item img{
+  width:100%; height:auto; display:block;
+  transition:transform .7s var(--ease), filter .5s var(--ease);
+}
+.work__item::after{
+  content:"View ↗"; position:absolute; left:.9rem; bottom:.9rem;
+  font-family:"JetBrains Mono",monospace; font-size:.6rem; letter-spacing:.12em; text-transform:uppercase;
+  color:#fff; background:rgba(28,29,32,.72); padding:.35rem .7rem; border-radius:2rem;
+  opacity:0; transform:translateY(8px); transition:opacity .4s var(--ease), transform .4s var(--ease);
+}
+@media(hover:hover){
+  .work__item:hover img{ transform:scale(1.04); }
+  .work__item:hover::after{ opacity:1; transform:translateY(0); }
+}
+@media(max-width:1100px){ .work__grid{ columns:3; } }
+@media(max-width:760px){ .work__grid{ columns:2; column-gap:.8rem; } .work__item{ margin-bottom:.8rem; } }
+@media(max-width:420px){ .work__grid{ columns:1; } }
+
+/* GALLERY */
+.gallery{ padding-left:0; padding-right:0; overflow:hidden; }
+.gallery .section-head{ padding:0 var(--pad); }
+.gallery__row{ display:flex; gap:1.2rem; width:max-content; will-change:transform; margin-bottom:1.2rem; }
+.gallery__item{
+  width:clamp(220px,26vw,420px); aspect-ratio:4/3; border-radius:12px; overflow:hidden;
+  background:#d9d6cf; flex:none;
+}
+.gallery__item img{ width:100%; height:100%; object-fit:cover; }
+
+/* PORTFOLIO SECTIONS (shared) */
+.pf{ border-top:1px solid var(--line); }
+.pf__lead{
+  font-size:clamp(1.05rem,2.2vw,1.5rem); line-height:1.4; max-width:52ch;
+  color:#3a3b3d; margin:-1.2rem 0 2.8rem;
+}
+.pf__lead strong{ color:var(--fg); font-weight:600; }
+/* "View all" button */
+.pf__cta{ margin-top:2.6rem; }
+.view-all{
+  display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
+  width:100%; padding:1.4rem 1.8rem;
+  border:1px solid var(--line); border-radius:1rem;
+  font-size:clamp(1.1rem,2.4vw,1.7rem); font-weight:500; letter-spacing:-.01em;
+  transition:background .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease);
+}
+.view-all__meta{ display:inline-flex; align-items:center; gap:.8rem; }
+.view-all__meta .mono{ transition:color .4s var(--ease); }
+.view-all i{
+  display:inline-flex; width:2.1rem; height:2.1rem; align-items:center; justify-content:center;
+  border-radius:50%; background:var(--accent); color:#fff; font-style:normal; font-size:1rem;
+  transition:transform .4s var(--ease);
+}
+.view-all:hover{ background:var(--fg); color:var(--bg); border-color:var(--fg); }
+.view-all:hover .mono{ color:var(--bg); }
+.view-all:hover i{ transform:translate(3px,-3px); }
+
+/* UI/UX — phone screens horizontal strip */
+.pf-bleed{ overflow:hidden; margin:0 calc(var(--pad) * -1); padding:0 var(--pad); }
+.pf-strip{ display:flex; gap:1.2rem; width:max-content; will-change:transform; padding:.5rem 0; }
+.pf-phone{
+  flex:none; width:clamp(190px,20vw,260px); aspect-ratio:880/1912;
+  border-radius:20px; overflow:hidden; background:#dcd9d2;
+  border:1px solid var(--line); box-shadow:0 18px 40px -22px rgba(28,29,32,.5);
+}
+.pf-phone img{ width:100%; height:100%; object-fit:cover; object-position:top center; }
+
+/* UI/UX — web / dashboard screens */
+.uiux-web{
+  display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:2.4rem;
+}
+.uiux-web-card{
+  border-radius:14px; overflow:hidden; background:#dcd9d2; border:1px solid var(--line);
+  position:relative;
+}
+.uiux-web-card img{ width:100%; height:auto; display:block; transition:transform .7s var(--ease); }
+.uiux-web-card figcaption{
+  position:absolute; left:.9rem; bottom:.9rem;
+  font-family:"JetBrains Mono",monospace; font-size:.6rem; letter-spacing:.12em; text-transform:uppercase;
+  color:#fff; background:rgba(28,29,32,.72); padding:.35rem .7rem; border-radius:2rem;
+}
+@media(hover:hover){ .uiux-web-card:hover img{ transform:scale(1.03); } }
+@media(max-width:760px){ .uiux-web{ grid-template-columns:1fr; } }
+
+/* ======================================================================
+   FOOTER
+   ====================================================================== */
+.footer{
+  background:var(--panel); color:var(--dark-fg);
+  border-radius:2.4rem 2.4rem 0 0;
+  padding:clamp(4rem,10vh,7rem) var(--pad) 2.4rem;
+  position:relative; overflow:hidden;
+}
+.footer__top{ display:flex; align-items:center; gap:1.4rem; margin-bottom:1.6rem; }
+.footer__avatar{
+  width:64px; height:64px; border-radius:50%; flex:none;
+  background:var(--accent); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:600; font-size:1.3rem; letter-spacing:.02em;
+}
+.footer__cta{
+  font-size:clamp(2.6rem,10vw,8rem); font-weight:500; line-height:.95;
+  letter-spacing:-.03em;
+}
+.footer__cta .reveal-line span{ padding-bottom:.06em; }
+.footer__mid{
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:2rem; margin:3rem 0;
+  border-top:1px solid rgba(244,241,234,.16);
+  border-bottom:1px solid rgba(244,241,234,.16);
+  padding:2.2rem 0;
+}
+.footer__contacts{ display:flex; flex-direction:column; gap:.7rem; }
+.footer__contacts a{
+  display:inline-flex; align-items:center; gap:.6rem; width:max-content;
+  border:1px solid rgba(244,241,234,.22); border-radius:2rem;
+  padding:.55rem 1.1rem; font-size:1rem;
+  transition:background .35s var(--ease), color .35s var(--ease);
+}
+.footer__contacts a:hover{ background:var(--dark-fg); color:var(--panel); }
+.footer__circle{
+  position:relative; width:150px; height:150px; flex:none;
+}
+.magnetic{
+  position:absolute; inset:0; border-radius:50%;
+  background:var(--accent); color:#fff;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  font-size:.95rem; font-weight:500; line-height:1.1;
+  will-change:transform;
+}
+.magnetic span{ pointer-events:none; }
+.footer__bottom{
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.4rem;
+}
+.footer__socials{ display:flex; gap:1.3rem; flex-wrap:wrap; }
+.footer__socials a{ font-size:.92rem; opacity:.8; position:relative; }
+.footer__socials a::after{
+  content:""; position:absolute; left:0; bottom:-3px; width:100%; height:1px;
+  background:currentColor; transform:scaleX(0); transform-origin:right; transition:transform .4s var(--ease);
+}
+.footer__socials a:hover{ opacity:1; }
+.footer__socials a:hover::after{ transform:scaleX(1); transform-origin:left; }
+.footer__copy{ font-family:"JetBrains Mono",monospace; font-size:.66rem; color:rgba(244,241,234,.5); text-transform:uppercase; letter-spacing:.1em; }
+.to-top{ display:inline-flex; align-items:center; gap:.5rem; font-size:.9rem; }
+.to-top i{ display:inline-block; transform:rotate(-90deg); }
+.footer__note{ font-family:"JetBrains Mono",monospace; font-size:.6rem; color:rgba(244,241,234,.4); margin-top:1.6rem; text-transform:uppercase; letter-spacing:.1em; }
+@media(max-width:760px){
+  .footer__mid{ flex-direction:column; align-items:flex-start; }
+}
+
+/* ======================================================================
+   FIGMA MULTIPLAYER CURSOR
+   ====================================================================== */
+.cursor{
+  position:fixed; top:0; left:0; z-index:9998;
+  pointer-events:none; opacity:0; will-change:transform;
+}
+.cursor.is-visible{ opacity:1; }
+.cursor.is-hidden{ opacity:0 !important; }
+.cursor__arrow{ display:block; filter:drop-shadow(0 1px 3px rgba(0,0,0,.3)); }
+/* hide native cursor while the Figma cursor is active; keep the hand over links */
+.has-figma-cursor, .has-figma-cursor *{ cursor:none !important; }
+.has-figma-cursor a, .has-figma-cursor button, .has-figma-cursor input,
+.has-figma-cursor textarea, .has-figma-cursor [role="button"]{ cursor:pointer !important; }
+@media (hover:none),(pointer:coarse){ .cursor{ display:none !important; } }
+
+/* ======================================================================
+   REDUCED MOTION
+   ====================================================================== */
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none !important; transition:none !important; }
+  .reveal-line > span, .word-wrap > span{ transform:none !important; }
+}
+</style>
+
+<!-- ====================== FIGMA CURSOR ====================== -->
+<div class="cursor" aria-hidden="true">
+  <svg class="cursor__arrow" width="27" height="28" viewBox="0 0 31 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g filter="url(#filter0_d_4_63)">
+      <path d="M12.5448 26L6.72762 5.59339L26 14.8132L17.1816 17.9377L12.5448 26Z" fill="#E8552D"/>
+      <path d="M6.9457 5.14539L26.2178 14.3651L27.2985 14.8826L26.1697 15.2813L17.5259 18.3444L12.9812 26.2464L12.3881 27.2792L12.0614 26.1349L6.24434 5.72851L5.94119 4.66488L6.9457 5.14539Z" stroke="#E8552D"/>
+    </g>
+    <defs>
+      <filter id="filter0_d_4_63" x="3.15491" y="2.73625" width="27.442" height="28.8217" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+        <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+        <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+        <feOffset dy="1"/>
+        <feGaussianBlur stdDeviation="1"/>
+        <feComposite in2="hardAlpha" operator="out"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0"/>
+        <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_4_63"/>
+        <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_4_63" result="shape"/>
+      </filter>
+    </defs>
+  </svg>
+</div>
+
+<!-- ====================== PRELOADER ====================== -->
+<div class="preloader" aria-hidden="true">
+  <div class="preloader__greet"><span class="g-text">স্বাগতম</span></div>
+  <div class="preloader__count">0</div>
+  <div class="preloader__bar"><span></span></div>
+</div>
+
+<!-- ====================== HEADER ====================== -->
+<header class="header">
+  <a href="#top" class="header__brand">
+    Sourav Mondal
+    <small>UI/UX &amp; Graphic Designer</small>
+  </a>
+  <nav class="header__nav" aria-label="Primary">
+    <div class="header__links">
+      <a href="#uiux">UI/UX</a>
+      <a href="#graphic">Graphic</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu"><i></i>Menu</button>
+  </nav>
+</header>
+
+<!-- ====================== MENU OVERLAY ====================== -->
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu__nav" aria-label="Overlay">
+    <a href="#top"      data-menu-link><span class="num">01</span><span class="u"><span>Home</span></span></a>
+    <a href="#uiux"     data-menu-link><span class="num">02</span><span class="u"><span>UI/UX Design</span></span></a>
+    <a href="#graphic"  data-menu-link><span class="num">03</span><span class="u"><span>Graphic Design</span></span></a>
+    <a href="#about"    data-menu-link><span class="num">04</span><span class="u"><span>About</span></span></a>
+    <a href="#contact"  data-menu-link><span class="num">05</span><span class="u"><span>Contact</span></span></a>
+  </nav>
+  <div class="menu__foot">
+    <div class="menu__socials">
+      <!-- replace: social profile URLs -->
+      <a href="https://dribbble.com/sourav_m" target="_blank" rel="noopener">Dribbble ↗</a>
+      <a href="#" target="_blank" rel="noopener">Behance ↗</a>
+      <a href="#" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="menu__located">
+      <span class="mono">Located in</span>
+      <p>Kolkata, India</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== MAIN ====================== -->
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Intro">
+    <div class="hero__pill"><i></i>Located in Kolkata, India</div>
+
+    <div class="hero__role">
+      <span class="mono">( Role )</span>
+      <strong>UI/UX &amp;<br>Graphic Designer</strong>
+    </div>
+
+    <!-- replace: link to real CV / resume PDF -->
+    <a class="hero__cv" href="Sourav_Mondal_CV.pdf" target="_blank" rel="noopener"><i></i>View CV</a>
+
+
+    <div class="hero__marquee" aria-hidden="true">
+      <div class="track"></div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="about" aria-label="About">
+    <div class="section-head">
+      <span class="mono eyebrow">( About )</span>
+    </div>
+
+    <h2 class="about__statement" data-split>
+      Crafting brands and interfaces that stand out in a crowded world. <em>Bold, considered, print-and-pixel-ready visual design.</em>
+    </h2>
+
+    <div class="about__grid">
+      <div>
+        <p class="about__bio">A UI/UX &amp; graphic designer based in Kolkata with 4+ years of freelance experience and a year in a professional retail environment — spanning brand identity, print, packaging, and digital interfaces.</p>
+        <p class="about__bio">I specialise in intuitive user interfaces and compelling visual identities using Figma, Adobe XD and Photoshop, with a strong eye for layout, typography and brand consistency.</p>
+      </div>
+      <div>
+        <a class="pill-btn" href="#uiux"><i></i>See recent work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOOLS ============ -->
+  <section id="tools" class="tools" aria-label="Tools and technologies">
+    <div class="section-head">
+      <span class="mono eyebrow">( Tools &amp; Technologies )</span>
+    </div>
+
+    <div class="tools__row">
+      <div class="tools__cat">Design &amp; Interfaces</div>
+      <div class="tools__tags">
+        <span class="tag">Figma</span>
+        <span class="tag">Adobe XD</span>
+        <span class="tag">UI Design</span>
+        <span class="tag">UX / Wireframing</span>
+        <span class="tag">Prototyping</span>
+        <span class="tag">Design Systems</span>
+      </div>
+    </div>
+
+    <div class="tools__row">
+      <div class="tools__cat">Brand &amp; Print</div>
+      <div class="tools__tags">
+        <span class="tag">Adobe Photoshop</span>
+        <span class="tag">Logo Design</span>
+        <span class="tag">Brand Identity</span>
+        <span class="tag">Typography</span>
+        <span class="tag">Layout</span>
+        <span class="tag">Print Production</span>
+      </div>
+    </div>
+
+    <div class="tools__row">
+      <div class="tools__cat">Marketing &amp; Digital</div>
+      <div class="tools__tags">
+        <span class="tag">Social Media Design</span>
+        <span class="tag">Web Graphics</span>
+        <span class="tag">Marketing Collateral</span>
+        <span class="tag">Banners &amp; Signage</span>
+        <span class="tag">Digital Assets</span>
+      </div>
+    </div>
+
+    <div class="tools__row">
+      <div class="tools__cat">AI-Assisted Design</div>
+      <div class="tools__tags">
+        <span class="tag">Claude</span>
+        <span class="tag">Google Stitch</span>
+        <span class="tag">ChatGPT</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UI/UX DESIGN ============ -->
+  <section id="uiux" class="pf" aria-label="UI/UX design work">
+    <div class="section-head">
+      <span class="mono eyebrow">( UI/UX Design )</span>
+      <span class="idx">Mobile &amp; Web Product Design</span>
+    </div>
+    <p class="pf__lead">Interface design for mobile apps and web products — user flows, wireframes and
+      high-fidelity screens crafted in <strong>Figma</strong> &amp; <strong>Adobe XD</strong>.</p>
+
+    <!-- Curated preview: app screens (populated by JS) -->
+    <div class="pf-bleed">
+      <div class="pf-strip" data-scrub-row data-dir="1" id="uiuxPhones"></div>
+    </div>
+
+    <!-- Web / dashboard screens (populated by JS) -->
+    <div class="uiux-web" id="uiuxWeb"></div>
+
+    <div class="pf__cta">
+      <a class="view-all" href="work-uiux.html">
+        <span>View all UI/UX designs</span>
+        <span class="view-all__meta"><span class="mono" id="uiuxCount">32 screens</span> <i>↗</i></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ GRAPHIC DESIGN ============ -->
+  <section id="graphic" class="pf work" aria-label="Graphic design work">
+    <div class="section-head">
+      <span class="mono eyebrow">( Graphic Design )</span>
+      <span class="idx">Branding · Print · Packaging</span>
+    </div>
+    <p class="pf__lead">Brand identities, posters, packaging and marketing collateral —
+      bold, considered, print-and-pixel-ready visual design.</p>
+
+    <!-- Curated preview grid (populated by JS) -->
+    <div class="work__grid" id="workGrid"></div>
+
+    <div class="pf__cta">
+      <a class="view-all" href="work-graphic.html">
+        <span>View all Graphic Design</span>
+        <span class="view-all__meta"><span class="mono" id="graphicCount">75 pieces</span> <i>↗</i></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER / CONTACT ============ -->
+  <footer id="contact" class="footer" aria-label="Contact">
+    <div class="footer__top">
+      <div class="footer__avatar" aria-hidden="true">SM</div>
+      <span class="mono" style="color:rgba(244,241,234,.55)">( Get in touch )</span>
+    </div>
+
+    <h2 class="footer__cta" data-split-lines>
+      Let's work<br>together
+    </h2>
+
+    <div class="footer__mid">
+      <div class="footer__contacts">
+        <!-- contact details pulled from CV -->
+        <a href="mailto:sourav98m@gmail.com">✉ sourav98m@gmail.com</a>
+        <a href="tel:+918334880968">☎ +91 83348 80968</a>
+      </div>
+      <div class="footer__circle">
+        <a class="magnetic" href="mailto:sourav98m@gmail.com" aria-label="Get in touch"><span>Get in<br>touch</span></a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__socials">
+        <!-- replace: social profile URLs -->
+        <a href="https://dribbble.com/sourav_m" target="_blank" rel="noopener">Dribbble</a>
+        <a href="#" target="_blank" rel="noopener">Behance</a>
+        <a href="#" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <button class="to-top" data-to-top><i>➜</i>Back to top</button>
+    </div>
+
+    <div class="footer__copy" style="margin-top:1.6rem">© 2026 Sourav Mondal — Kolkata, India</div>
+    <p class="footer__note">Note: contact details are from the CV; social links marked “#” are placeholders — replace with real profile URLs.</p>
+  </footer>
+
+</main>
+
+<!-- ====================== LIBRARIES (CDN) ====================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+
+<script>
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COARSE  = window.matchMedia('(pointer: coarse)').matches;
+// If the CDN libraries failed to load, degrade to a plain, scrollable page.
+const HAS_GSAP  = typeof gsap  !== 'undefined';
+const HAS_LENIS = typeof Lenis !== 'undefined';
+
+/* ======================================================================
+   MARQUEE + GALLERY CONTENT BUILD
+   ====================================================================== */
+(function buildContent(){
+  const alt = 'Graphic design & UI/UX work by Sourav Mondal';
+
+  // hero marquee — the name
+  const track = document.querySelector('.hero__marquee .track');
+  if(track){
+    let html = '';
+    for(let i=0;i<8;i++){ html += '<span>Sourav Mondal <span class="star">—</span> </span>'; }
+    track.innerHTML = html + html;
+  }
+
+  const gAlt = 'Graphic design work by Sourav Mondal';
+  const uAlt = 'UI/UX design work by Sourav Mondal';
+  // build a safe /images path (encodes spaces & special chars in the filename)
+  const gimg = f => `images/${encodeURIComponent(f + '.webp')}`;
+  const uimg = f => `images/uiux/${encodeURIComponent(f + '.webp')}`;
+
+  /* ================= GRAPHIC DESIGN (homepage preview — 8 pieces) ================= */
+  const GRAPHIC_PREVIEW = [1,5,8,12,21,36,50,58];
+  const grid = document.getElementById('workGrid');
+  if(grid){
+    grid.innerHTML = GRAPHIC_PREVIEW.map(n =>
+      `<a class="work__item" href="${gimg(n)}" target="_blank" rel="noopener" aria-label="Open full design">
+         <img src="${gimg(n)}" loading="lazy" decoding="async" alt="${gAlt}"/>
+       </a>`).join('');
+  }
+
+  /* ================= UI/UX DESIGN (homepage preview — 6 screens + 2 web) ================= */
+  const PHONES_PREVIEW = ['Home','Restaurants','Food details','Special offer','My Cart','Track order'];
+  const WEB = [
+    {file:'educloud', label:'EduCloud · Web App'},
+    {file:'Hr SYNC',  label:'HR Sync · Dashboard'}
+  ];
+
+  const phones = document.getElementById('uiuxPhones');
+  if(phones){
+    // duplicate so the scrubbed strip always fills the viewport width
+    const doubled = PHONES_PREVIEW.concat(PHONES_PREVIEW);
+    phones.innerHTML = doubled.map(f =>
+      `<div class="pf-phone"><img src="${uimg(f)}" loading="lazy" decoding="async" alt="${uAlt} — ${f}"/></div>`).join('');
+  }
+
+  const web = document.getElementById('uiuxWeb');
+  if(web){
+    web.innerHTML = WEB.map(w =>
+      `<figure class="uiux-web-card">
+         <img src="${uimg(w.file)}" loading="lazy" decoding="async" alt="${uAlt} — ${w.label}"/>
+         <figcaption>${w.label}</figcaption>
+       </figure>`).join('');
+  }
+})();
+
+/* ======================================================================
+   PRELOADER
+   ====================================================================== */
+function runPreloader(done){
+  const pre   = document.querySelector('.preloader');
+  const greet = document.querySelector('.preloader__greet');
+  const gText = document.querySelector('.g-text');
+  const bar   = document.querySelector('.preloader__bar span');
+  const count = document.querySelector('.preloader__count');
+  const words = ['স্বাগতম','Hello','नमस्ते'];
+
+  // Guaranteed teardown so a fixed overlay can never block scrolling.
+  let finished = false;
+  const finish = ()=>{ if(finished) return; finished=true; pre.style.display='none'; done(); };
+  // Hard failsafe: whatever happens, remove the preloader within 6s.
+  setTimeout(finish, 6000);
+
+  if(REDUCED || !HAS_GSAP){
+    // no animation available — reveal immediately
+    setTimeout(finish, 300);
+    return;
+  }
+
+  const tl = gsap.timeline();
+  gsap.set(greet,{opacity:0,y:20});
+  words.forEach((w,i)=>{
+    tl.set(gText,{textContent:w})
+      .to(greet,{opacity:1,y:0,duration:.35,ease:'power2.out'})
+      .to(greet,{opacity:0,y:-20,duration:.3,ease:'power2.in'},'+=.35');
+  });
+  // counter + bar together
+  const c = {v:0};
+  tl.to(c,{v:100,duration:1.8,ease:'power2.inOut',
+      onUpdate:()=>{ count.textContent = Math.round(c.v); }},0);
+  tl.to(bar,{scaleX:1,duration:1.8,ease:'power2.inOut'},0);
+  // slide up
+  tl.to(pre,{yPercent:-100,duration:1,ease:'expo.inOut',
+      onComplete:finish},'-=.1');
+}
+
+/* ======================================================================
+   INIT
+   ====================================================================== */
+function init(){
+  // No GSAP → just lift the preloader and leave a normal, scrollable page.
+  if(!HAS_GSAP){ runPreloader(()=>{}); return; }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---- Lenis smooth scroll ---- */
+  let lenis;
+  if(!REDUCED && HAS_LENIS){
+    lenis = new Lenis({ lerp:.1, wheelMultiplier:1, smoothWheel:true, autoRaf:false });
+    window.lenis = lenis;
+    // Keep ScrollTrigger in sync with Lenis' virtual scroll.
+    lenis.on('scroll', ScrollTrigger.update);
+    // Drive Lenis with its OWN requestAnimationFrame loop. This is the canonical
+    // Lenis setup and does not depend on gsap.ticker firing (which proved fragile).
+    let frames = 0;
+    function lenisRaf(time){ frames++; lenis.raf(time); requestAnimationFrame(lenisRaf); }
+    requestAnimationFrame(lenisRaf);
+
+    const killLenis = ()=>{ try{ lenis.destroy(); }catch(e){} lenis = null; window.lenis = null; };
+
+    // Watchdog A: Lenis prevents the default wheel action, so if its RAF loop never
+    // ticks the wheel would appear dead. If no frames ran after 2s, restore native scroll.
+    setTimeout(()=>{ if(frames === 0) killLenis(); }, 2000);
+
+    // Watchdog B: even if the loop ticks, Lenis could be inert. Watch for a wheel
+    // input that SHOULD move the page; if nothing moves within 300ms, hand control
+    // back to the browser so the mouse wheel always scrolls.
+    const onWheel = (e)=>{
+      if(!lenis){ window.removeEventListener('wheel', onWheel); return; }
+      const doc = document.documentElement;
+      const atTop = window.scrollY <= 1;
+      const atBottom = window.scrollY + window.innerHeight >= doc.scrollHeight - 1;
+      // ignore gestures that legitimately can't scroll further
+      if((e.deltaY < 0 && atTop) || (e.deltaY > 0 && atBottom)) return;
+      window.removeEventListener('wheel', onWheel);
+      const start = window.scrollY;
+      setTimeout(()=>{ if(lenis && window.scrollY === start) killLenis(); }, 300);
+    };
+    window.addEventListener('wheel', onWheel, {passive:true});
+  }
+  // anchor links -> smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const id=a.getAttribute('href');
+      if(id==='#'||!document.querySelector(id)) return;
+      e.preventDefault();
+      const target=document.querySelector(id);
+      if(lenis) lenis.scrollTo(target,{offset:0,duration:1.4});
+      else target.scrollIntoView({behavior:'smooth'});
+      closeMenu();
+    });
+  });
+
+  runPreloader(revealHero);
+
+  /* ================= SPLIT TEXT (word masks) ================= */
+  function splitWords(el){
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML='';
+    // keep <em> semantics simple: rebuild from original HTML words
+    return words;
+  }
+  // statement: split by words preserving <em>
+  document.querySelectorAll('[data-split]').forEach(el=>{
+    const walker = el.innerHTML;
+    // wrap each word (handles <em>..</em> spans crudely by splitting on spaces)
+    const frag = el.cloneNode(true);
+    const html = frag.innerHTML.replace(/(<[^>]+>)|([^\s<]+)/g,(m,tag,word)=>{
+      if(tag) return tag;
+      return `<span class="word-wrap"><span>${word}</span></span> `;
+    });
+    el.innerHTML = html;
+  });
+  document.querySelectorAll('[data-split-lines]').forEach(el=>{
+    const lines = el.innerHTML.split(/<br\s*\/?>/i);
+    el.innerHTML = lines.map(l=>`<span class="reveal-line"><span>${l.trim()}</span></span>`).join('');
+  });
+
+  /* ================= HERO REVEAL ================= */
+  function revealHero(){
+    if(REDUCED) return;
+    const tl = gsap.timeline({defaults:{ease:'expo.out'}});
+    tl.from('.hero__headline .reveal-line > span',{yPercent:110,duration:1.2,stagger:.1},0)
+      .from('.hero__eyebrow',{opacity:0,y:16,duration:.8},.2)
+      .from('.hero__marquee .track',{yPercent:60,opacity:0,duration:1.2},.2)
+      .from('.header',{opacity:0,duration:1},.3)
+      .from(['.hero__pill','.hero__role','.hero__cv','.hero__scroll'],
+            {y:30,opacity:0,duration:.9,stagger:.09},.4);
+
+    /* scroll-linked hero: headline drifts up, marquee drifts sideways */
+    gsap.to('.hero__inner',{
+      yPercent:-24, opacity:.4, ease:'none',
+      scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}
+    });
+    gsap.to('.hero__marquee .track',{
+      xPercent:-12, ease:'none',
+      scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}
+    });
+  }
+
+  /* ================= MARQUEE LOOP (ticker) ================= */
+  if(!REDUCED){
+    const track = document.querySelector('.hero__marquee .track');
+    if(track){
+      let x=0; const speed=.6;
+      const half = ()=> track.scrollWidth/2;
+      gsap.ticker.add(()=>{
+        x -= speed;
+        if(Math.abs(x) >= half()) x=0;
+        track.style.transform = `translateX(${x}px)`;
+      });
+    }
+  }
+
+  /* ================= WORD REVEAL ON SCROLL ================= */
+  if(!REDUCED){
+    document.querySelectorAll('[data-split]').forEach(el=>{
+      gsap.from(el.querySelectorAll('.word-wrap > span'),{
+        yPercent:110, duration:.9, ease:'expo.out', stagger:.03,
+        scrollTrigger:{trigger:el,start:'top 80%'}
+      });
+    });
+    // generic reveal-line rise
+    ScrollTrigger.batch('.footer__cta .reveal-line > span',{
+      start:'top 90%',
+      onEnter:b=>gsap.from(b,{yPercent:110,duration:1,ease:'expo.out',stagger:.08})
+    });
+    // tools rows
+    gsap.utils.toArray('.tools__row').forEach(row=>{
+      gsap.from(row,{y:24,opacity:0,duration:.8,ease:'power3.out',
+        scrollTrigger:{trigger:row,start:'top 88%'}});
+    });
+    // work grid items — subtle staggered fade-in as they scroll into view
+    ScrollTrigger.batch('.work__item',{
+      start:'top 92%',
+      onEnter:b=>gsap.from(b,{y:26,opacity:0,duration:.7,ease:'power3.out',stagger:.06,overwrite:true})
+    });
+    gsap.utils.toArray('.about__bio, .pill-btn, .pf__lead').forEach(el=>{
+      gsap.from(el,{y:20,opacity:0,duration:.8,ease:'power3.out',
+        scrollTrigger:{trigger:el,start:'top 90%'}});
+    });
+    // UI/UX web dashboard cards
+    gsap.utils.toArray('.uiux-web-card').forEach(el=>{
+      gsap.from(el,{y:30,opacity:0,duration:.8,ease:'power3.out',
+        scrollTrigger:{trigger:el,start:'top 88%'}});
+    });
+  }
+
+  /* ================= HORIZONTAL SCRUB ROWS (UI/UX strip + graphic reel) ================= */
+  if(!REDUCED){
+    document.querySelectorAll('[data-scrub-row]').forEach(row=>{
+      const dir = parseFloat(row.dataset.dir)||1;
+      const section = row.closest('section') || row.parentElement;
+      // recomputed on every ScrollTrigger.refresh() (incl. after images load)
+      const amount = ()=> Math.max(0, row.scrollWidth - window.innerWidth);
+      gsap.fromTo(row,
+        { x: ()=> dir>0 ? 0 : -amount() },
+        { x: ()=> dir>0 ? -amount() : 0, ease:'none',
+          scrollTrigger:{ trigger:section, start:'top bottom', end:'bottom top',
+                          scrub:true, invalidateOnRefresh:true } }
+      );
+    });
+  }
+
+  /* ================= FOOTER CTA ================= */
+  // handled by reveal-line batch above
+
+  ScrollTrigger.refresh();
+  // recalc scrub distances once images have loaded and changed layout width
+  window.addEventListener('load',()=> ScrollTrigger.refresh());
+}
+
+// DOM is already parsed (script sits at end of <body>) — start now.
+init();
+
+/* ======================================================================
+   MENU OVERLAY
+   ====================================================================== */
+const menu   = document.querySelector('.menu');
+const menuBtn= document.querySelector('.menu-btn');
+let menuOpen = false;
+function openMenu(){
+  menuOpen=true; menu.classList.add('is-open');
+  menu.setAttribute('aria-hidden','false'); menuBtn.setAttribute('aria-expanded','true');
+  if(!REDUCED){
+    gsap.to(menu,{clipPath:'inset(0 0 0% 0)',duration:.9,ease:'expo.inOut'});
+    gsap.fromTo('.menu__nav a .u > span',{yPercent:110},{yPercent:0,duration:.8,ease:'expo.out',stagger:.06,delay:.2});
+    gsap.fromTo('.menu__foot',{opacity:0},{opacity:1,duration:.6,delay:.5});
+  } else { menu.style.clipPath='inset(0)'; }
+}
+function closeMenu(){
+  if(!menuOpen) return;
+  menuOpen=false; menu.classList.remove('is-open');
+  menu.setAttribute('aria-hidden','true'); menuBtn.setAttribute('aria-expanded','false');
+  if(!REDUCED) gsap.to(menu,{clipPath:'inset(0 0 100% 0)',duration:.7,ease:'expo.inOut'});
+  else menu.style.clipPath='inset(0 0 100% 0)';
+}
+menuBtn.addEventListener('click',()=> menuOpen?closeMenu():openMenu());
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeMenu(); });
+
+/* ======================================================================
+   FIGMA CURSOR
+   ====================================================================== */
+if(!COARSE && !REDUCED && HAS_GSAP){
+  const cursor = document.querySelector('.cursor');
+  if(cursor){
+    document.documentElement.classList.add('has-figma-cursor');
+    // offsets so the arrow TIP (svg ~6.7,5.6 → scaled ~6,5) sits on the pointer
+    const xTo = gsap.quickTo(cursor,'x',{duration:.16,ease:'power3'});
+    const yTo = gsap.quickTo(cursor,'y',{duration:.16,ease:'power3'});
+    let shown = false;
+    window.addEventListener('mousemove',e=>{
+      xTo(e.clientX-6); yTo(e.clientY-5);
+      if(!shown){ shown = true; cursor.classList.add('is-visible'); }
+    });
+    document.addEventListener('mouseleave',()=> cursor.classList.remove('is-visible'));
+    document.addEventListener('mouseenter',()=>{ if(shown) cursor.classList.add('is-visible'); });
+    // over links/buttons → hide Figma cursor, show native hand
+    const hideOn = 'a, button, input, textarea, [role="button"]';
+    document.querySelectorAll(hideOn).forEach(el=>{
+      el.addEventListener('mouseenter',()=> cursor.classList.add('is-hidden'));
+      el.addEventListener('mouseleave',()=> cursor.classList.remove('is-hidden'));
+    });
+  }
+}
+
+/* ======================================================================
+   MAGNETIC FOOTER BUTTON
+   ====================================================================== */
+if(!COARSE && !REDUCED){
+  const wrap = document.querySelector('.footer__circle');
+  const btn  = document.querySelector('.magnetic');
+  if(wrap && btn){
+    const xTo = gsap.quickTo(btn,'x',{duration:.5,ease:'power3'});
+    const yTo = gsap.quickTo(btn,'y',{duration:.5,ease:'power3'});
+    wrap.addEventListener('mousemove',e=>{
+      const r=wrap.getBoundingClientRect();
+      const mx=e.clientX-(r.left+r.width/2);
+      const my=e.clientY-(r.top+r.height/2);
+      xTo(mx*.5); yTo(my*.5);
+    });
+    wrap.addEventListener('mouseleave',()=>{ xTo(0); yTo(0); });
+  }
+}
+
+/* ======================================================================
+   BACK TO TOP
+   ====================================================================== */
+document.querySelector('[data-to-top]')?.addEventListener('click',()=>{
+  const l = window.__lenis;
+  if(window.lenis) window.lenis.scrollTo(0);
+  else window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>

@@ -1,0 +1,149 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Graphic Design — Sourav Mondal</title>
+<meta name="description" content="Full graphic design portfolio of Sourav Mondal — brand identities, posters, packaging and marketing collateral." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+:root{
+  --bg:#ECEAE4; --fg:#1c1d20; --fg-dim:#6f6f6a; --line:rgba(28,29,32,.16);
+  --panel:#1c1d20; --dark-fg:#f4f1ea; --accent:#E8552D;
+  --ease:cubic-bezier(.19,1,.22,1); --pad:clamp(1.4rem,4.5vw,5rem);
+}
+*,*::before,*::after{ margin:0; padding:0; box-sizing:border-box; }
+html{ -webkit-font-smoothing:antialiased; scroll-behavior:smooth; }
+body{ background:var(--bg); color:var(--fg); font-family:"Archivo",system-ui,sans-serif; line-height:1.3; overflow-x:hidden; }
+img{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+::selection{ background:var(--accent); color:#fff; }
+.mono{ font-family:"JetBrains Mono",monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.14em; color:var(--fg-dim); }
+
+.top{
+  position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between;
+  padding:1.1rem var(--pad); background:rgba(236,234,228,.82); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.top__brand{ font-weight:600; }
+.top__brand small{ display:block; font-weight:400; font-size:.64rem; color:var(--fg-dim); }
+.back{ display:inline-flex; align-items:center; gap:.55rem; font-size:.92rem; }
+.back i{ font-style:normal; transition:transform .35s var(--ease); display:inline-block; }
+.back:hover i{ transform:translateX(-4px); }
+
+.head{ padding:clamp(3.5rem,10vh,7rem) var(--pad) 2.4rem; }
+.head h1{ font-size:clamp(3rem,11vw,9rem); font-weight:600; letter-spacing:-.03em; line-height:.9; margin:.8rem 0; }
+.head__meta{ display:flex; flex-wrap:wrap; gap:1.4rem 2.4rem; align-items:baseline; margin-top:1.4rem; }
+.head p{ max-width:52ch; font-size:clamp(1rem,2vw,1.3rem); color:#3a3b3d; line-height:1.45; }
+.count-pill{ display:inline-flex; align-items:center; gap:.5rem; border:1px solid var(--line); border-radius:2rem; padding:.4rem .95rem; font-family:"JetBrains Mono",monospace; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; }
+.count-pill i{ width:7px; height:7px; border-radius:50%; background:var(--accent); }
+
+.block{ padding:2.6rem var(--pad) 1rem; }
+.block__label{ display:flex; align-items:baseline; gap:.7rem; margin-bottom:1.6rem; border-top:1px solid var(--line); padding-top:1.6rem; }
+.block__label .mono.n{ color:var(--fg); }
+
+/* masonry grid */
+.grid{ columns:4; column-gap:1.2rem; }
+.tile{ display:block; break-inside:avoid; margin-bottom:1.2rem; border-radius:10px; overflow:hidden; background:#dcd9d2; position:relative; }
+.tile img{ width:100%; height:auto; transition:transform .7s var(--ease); }
+.tile::after{ content:"View ↗"; position:absolute; left:.8rem; bottom:.8rem; font-family:"JetBrains Mono",monospace; font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; color:#fff; background:rgba(28,29,32,.72); padding:.3rem .65rem; border-radius:2rem; opacity:0; transform:translateY(8px); transition:opacity .4s var(--ease), transform .4s var(--ease); }
+.tile:hover img{ transform:scale(1.04); }
+.tile:hover::after{ opacity:1; transform:none; }
+@media(max-width:1100px){ .grid{ columns:3; } }
+@media(max-width:760px){ .grid{ columns:2; column-gap:.8rem; } .tile{ margin-bottom:.8rem; } }
+@media(max-width:420px){ .grid{ columns:1; } }
+
+/* long-form case studies */
+.cases{ display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.4rem; }
+.case{ position:relative; display:block; border-radius:14px; overflow:hidden; background:#dcd9d2; border:1px solid var(--line); height:min(70vh,620px); }
+.case img{ width:100%; height:100%; object-fit:cover; object-position:top center; }
+.case figcaption{ position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-between; align-items:center; padding:.8rem 1rem; background:linear-gradient(to top,rgba(28,29,32,.85),transparent); color:#fff; font-size:.85rem; }
+.case figcaption .mono{ color:rgba(255,255,255,.75); }
+
+.reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.in{ opacity:1; transform:none; }
+
+.foot{ margin-top:4rem; background:var(--panel); color:var(--dark-fg); border-radius:2.4rem 2.4rem 0 0; padding:clamp(3rem,8vh,5rem) var(--pad) 2.4rem; }
+.foot h2{ font-size:clamp(2rem,7vw,5rem); font-weight:500; letter-spacing:-.02em; line-height:1; }
+.foot__row{ display:flex; flex-wrap:wrap; gap:1.5rem; justify-content:space-between; align-items:center; margin-top:2.4rem; border-top:1px solid rgba(244,241,234,.16); padding-top:1.8rem; }
+.foot a.pill{ display:inline-flex; align-items:center; gap:.5rem; border:1px solid rgba(244,241,234,.22); border-radius:2rem; padding:.55rem 1.1rem; font-size:.95rem; transition:background .35s var(--ease), color .35s var(--ease); }
+.foot a.pill:hover{ background:var(--dark-fg); color:var(--panel); }
+.foot__copy{ font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(244,241,234,.5); margin-top:1.6rem; }
+
+@media (prefers-reduced-motion:reduce){ *{ transition:none !important; } .reveal{ opacity:1; transform:none; } html{ scroll-behavior:auto; } }
+</style>
+
+<header class="top">
+  <a class="top__brand" href="index.html">Sourav Mondal<small>UI/UX &amp; Graphic Designer</small></a>
+  <a class="back" href="index.html"><i>←</i>Back to home</a>
+</header>
+
+<main>
+  <section class="head">
+    <span class="mono">( Graphic Design — Full Archive )</span>
+    <h1>Graphic<br>Design</h1>
+    <div class="head__meta">
+      <span class="count-pill"><i></i><span id="count">— pieces</span></span>
+      <p>Brand identities, posters, packaging, editorial layouts and marketing collateral —
+        bold, considered, print-and-pixel-ready. Click any piece to open it at full resolution.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block__label"><span class="mono">Posters · Branding · Packaging</span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="block">
+    <div class="block__label"><span class="mono">Long-form / Campaigns</span></div>
+    <div class="cases" id="cases"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <h2>Let's work together</h2>
+  <div class="foot__row">
+    <div style="display:flex;gap:1rem;flex-wrap:wrap">
+      <a class="pill" href="mailto:sourav98m@gmail.com">✉ sourav98m@gmail.com</a>
+      <a class="pill" href="tel:+918334880968">☎ +91 83348 80968</a>
+    </div>
+    <a class="back" href="index.html" style="color:var(--dark-fg)"><i>←</i>Back to home</a>
+  </div>
+  <div class="foot__copy">© 2026 Sourav Mondal — Kolkata, India</div>
+</footer>
+
+<script>
+(function(){
+  const gimg = f => `images/${encodeURIComponent(f + '.webp')}`;
+  const alt  = 'Graphic design by Sourav Mondal';
+
+  // ---- Full graphic archive ----
+  // numbered 1..71 (+ 1-1), excluding the two ultra-tall exports (19, 30) which go under Long-form.
+  const EXCLUDE = [19,30];
+  const GRID = [];
+  for(let n=1;n<=71;n++){ if(!EXCLUDE.includes(n)) GRID.push(n); }
+  GRID.push('1-1');
+  const CASES = [
+    {file:19,          label:'Campaign — Long-form'},
+    {file:30,          label:'Campaign — Long-form'},
+    {file:'Frame 371', label:'Brand Board'},
+    {file:'Frame 499', label:'Brand Board'},
+    {file:'Frame 569', label:'Brand Board'}
+  ];
+
+  const total = GRID.length + CASES.length;
+  document.getElementById('count').textContent = total + ' pieces';
+
+  document.getElementById('grid').innerHTML = GRID.map(n =>
+    `<a class="tile reveal" href="${gimg(n)}" target="_blank" rel="noopener"><img src="${gimg(n)}" loading="lazy" decoding="async" alt="${alt}"/></a>`).join('');
+
+  document.getElementById('cases').innerHTML = CASES.map(c =>
+    `<a class="case reveal" href="${gimg(c.file)}" target="_blank" rel="noopener"><img src="${gimg(c.file)}" loading="lazy" decoding="async" alt="${alt} — ${c.label}"/><figcaption><b>${c.label}</b><span class="mono">Open full</span></figcaption></a>`).join('');
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{ rootMargin:'0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+</script>

@@ -1,0 +1,13 @@
+# Original high-res source images — the site uses the optimized .webp versions.
+# Kept out of the repo to keep GitHub Pages lean/fast (~258 MB of PNGs).
+images/*.png
+images/uiux/*.png
+
+# Unlinked working file (not part of the deployed site)
+Sourav_Mondal_Resume_ATS.docx
+Sourav_Mondal_Resume_ATS.pdf
+
+# OS / editor cruft
+Thumbs.db
+.DS_Store
+desktop.ini
