@@ -123,10 +123,14 @@ h1,h2,h3{ font-weight:600; letter-spacing:-.02em; line-height:.98; }
 .header__links a:hover::after{ transform:scaleX(1); transform-origin:left; }
 .menu-btn{ display:flex; align-items:center; gap:.55rem; font-size:.95rem; }
 .menu-btn i{
-  width:10px; height:10px; border-radius:50%; background:var(--accent);
-  display:inline-block; transition:transform .4s var(--ease);
+  display:inline-block; width:24px; height:14px;
+  background:
+    linear-gradient(currentColor,currentColor) 0 0    /100% 2px no-repeat,
+    linear-gradient(currentColor,currentColor) 0 6px  /100% 2px no-repeat,
+    linear-gradient(currentColor,currentColor) 0 12px /100% 2px no-repeat;
+  transition:transform .4s var(--ease);
 }
-.menu-btn:hover i{ transform:scale(1.4); }
+.menu-btn:hover i{ transform:scaleX(.82); }
 @media(max-width:760px){
   .header__links{ display:none; }
   .header__brand small{ display:none; }
@@ -517,19 +521,15 @@ section{ padding:clamp(6rem,14vh,11rem) var(--pad); position:relative; }
 <!-- ====================== MENU OVERLAY ====================== -->
 <div class="menu" id="menu" aria-hidden="true">
   <nav class="menu__nav" aria-label="Overlay">
-    <a href="#top"      data-menu-link><span class="num">01</span><span class="u"><span>Home</span></span></a>
-    <a href="#uiux"     data-menu-link><span class="num">02</span><span class="u"><span>UI/UX Design</span></span></a>
-    <a href="#graphic"  data-menu-link><span class="num">03</span><span class="u"><span>Graphic Design</span></span></a>
-    <a href="#about"    data-menu-link><span class="num">04</span><span class="u"><span>About</span></span></a>
-    <a href="#contact"  data-menu-link><span class="num">05</span><span class="u"><span>Contact</span></span></a>
+    <a href="#top"      data-menu-link><span class="u"><span>Home</span></span></a>
+    <a href="#uiux"     data-menu-link><span class="u"><span>UI/UX Design</span></span></a>
+    <a href="#graphic"  data-menu-link><span class="u"><span>Graphic Design</span></span></a>
+    <a href="#about"    data-menu-link><span class="u"><span>About</span></span></a>
+    <a href="#contact"  data-menu-link><span class="u"><span>Contact</span></span></a>
   </nav>
   <div class="menu__foot">
     <div class="menu__socials">
-      <!-- replace: social profile URLs -->
       <a href="https://dribbble.com/sourav_m" target="_blank" rel="noopener">Dribbble ↗</a>
-      <a href="#" target="_blank" rel="noopener">Behance ↗</a>
-      <a href="#" target="_blank" rel="noopener">Instagram ↗</a>
-      <a href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
     <div class="menu__located">
       <span class="mono">Located in</span>
@@ -700,11 +700,7 @@ section{ padding:clamp(6rem,14vh,11rem) var(--pad); position:relative; }
 
     <div class="footer__bottom">
       <div class="footer__socials">
-        <!-- replace: social profile URLs -->
         <a href="https://dribbble.com/sourav_m" target="_blank" rel="noopener">Dribbble</a>
-        <a href="#" target="_blank" rel="noopener">Behance</a>
-        <a href="#" target="_blank" rel="noopener">Instagram</a>
-        <a href="#" target="_blank" rel="noopener">LinkedIn</a>
       </div>
       <button class="to-top" data-to-top><i>➜</i>Back to top</button>
     </div>
