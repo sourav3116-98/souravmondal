@@ -68,6 +68,12 @@ a{ color:inherit; text-decoration:none; }
   padding:.8rem 1rem; background:linear-gradient(to top,rgba(28,29,32,.85),transparent); color:#fff; font-size:.85rem; }
 .case figcaption .mono{ color:rgba(255,255,255,.75); }
 .case:hover figcaption b::after{ content:" ↗"; }
+/* landing pages — wider cards; the long page scrolls through on hover */
+.cases--landing{ grid-template-columns:repeat(auto-fill,minmax(380px,1fr)); }
+.cases--landing .case{ height:min(80vh,720px); }
+.cases--landing .case img{ transition:object-position 7s cubic-bezier(.45,0,.55,1); }
+@media(hover:hover){ .cases--landing .case:hover img{ object-position:bottom center; } }
+@media(max-width:460px){ .cases--landing{ grid-template-columns:1fr; } }
 
 /* reveal */
 .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
@@ -108,6 +114,11 @@ a{ color:inherit; text-decoration:none; }
   <section class="block">
     <div class="block__label"><span class="mono">Web &amp; Dashboard</span></div>
     <div class="web" id="web"></div>
+  </section>
+
+  <section class="block">
+    <div class="block__label"><span class="mono">Landing Pages</span></div>
+    <div class="cases cases--landing" id="landing"></div>
   </section>
 
   <section class="block">
@@ -153,7 +164,12 @@ a{ color:inherit; text-decoration:none; }
     {file:'skin care',         label:'Skincare — Landing'}
   ];
 
-  const total = PHONES.length + WEB.length + CASES.length;
+  const LANDING = [
+    {file:'bebe-landing',   label:'Bebe — Fashion Store Landing'},
+    {file:'novium-landing', label:'Novium — Hoverpen Product Landing'}
+  ];
+
+  const total = PHONES.length + WEB.length + LANDING.length + CASES.length;
   document.getElementById('count').textContent = total + ' screens';
 
   document.getElementById('phones').innerHTML = PHONES.map(f =>
@@ -161,6 +177,10 @@ a{ color:inherit; text-decoration:none; }
 
   document.getElementById('web').innerHTML = WEB.map(w =>
     `<a href="${uimg(w.file)}" target="_blank" rel="noopener"><figure class="reveal"><img src="${uimg(w.file)}" loading="lazy" decoding="async" alt="${alt} — ${w.label}"/><figcaption>${w.label}</figcaption></figure></a>`).join('');
+
+  const caseCard = c =>
+    `<a class="case reveal" href="${uimg(c.file)}" target="_blank" rel="noopener"><img src="${uimg(c.file)}" loading="lazy" decoding="async" alt="${alt} — ${c.label}"/><figcaption><b>${c.label}</b><span class="mono">Open full</span></figcaption></a>`;
+  document.getElementById('landing').innerHTML = LANDING.map(caseCard).join('');
 
   document.getElementById('cases').innerHTML = CASES.map(c =>
     `<a class="case reveal" href="${uimg(c.file)}" target="_blank" rel="noopener"><img src="${uimg(c.file)}" loading="lazy" decoding="async" alt="${alt} — ${c.label}"/><figcaption><b>${c.label}</b><span class="mono">Open full</span></figcaption></a>`).join('');

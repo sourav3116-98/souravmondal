@@ -381,6 +381,31 @@ section{ padding:clamp(6rem,14vh,11rem) var(--pad); position:relative; }
 @media(hover:hover){ .uiux-web-card:hover img{ transform:scale(1.03); } }
 @media(max-width:760px){ .uiux-web{ grid-template-columns:1fr; } }
 
+/* UI/UX — full landing page designs (tall; image scrolls through on hover) */
+.uiux-landing-head{
+  display:flex; align-items:baseline; justify-content:space-between; gap:1rem;
+  margin-top:3.2rem; padding-top:1.4rem; border-top:1px solid var(--line);
+}
+.uiux-landing{ display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:1.4rem; }
+.uiux-landing-card{
+  position:relative; display:block; height:min(78vh,680px);
+  border-radius:14px; overflow:hidden; background:#dcd9d2; border:1px solid var(--line);
+  box-shadow:0 18px 40px -26px rgba(28,29,32,.5);
+}
+.uiux-landing-card img{
+  width:100%; height:100%; object-fit:cover; object-position:top center;
+  transition:object-position 7s cubic-bezier(.45,0,.55,1);
+}
+.uiux-landing-card figcaption{
+  position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-between; align-items:center;
+  padding:1rem 1.2rem; color:#fff; font-size:.95rem;
+  background:linear-gradient(to top,rgba(28,29,32,.88),transparent);
+}
+.uiux-landing-card figcaption .mono{ color:rgba(255,255,255,.75); }
+@media(hover:hover){ .uiux-landing-card:hover img{ object-position:bottom center; } }
+@media(max-width:760px){ .uiux-landing{ grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce){ .uiux-landing-card img{ transition:none; } }
+
 /* ======================================================================
    FOOTER
    ====================================================================== */
@@ -648,10 +673,17 @@ section{ padding:clamp(6rem,14vh,11rem) var(--pad); position:relative; }
     <!-- Web / dashboard screens (populated by JS) -->
     <div class="uiux-web" id="uiuxWeb"></div>
 
+    <!-- Full landing page designs (populated by JS) -->
+    <div class="uiux-landing-head">
+      <span class="mono">Landing Pages</span>
+      <span class="mono">Hover to scroll · Click to open full</span>
+    </div>
+    <div class="uiux-landing" id="uiuxLanding"></div>
+
     <div class="pf__cta">
       <a class="view-all" href="work-uiux.html">
         <span>View all UI/UX designs</span>
-        <span class="view-all__meta"><span class="mono" id="uiuxCount">32 screens</span> <i>↗</i></span>
+        <span class="view-all__meta"><span class="mono" id="uiuxCount">34 screens</span> <i>↗</i></span>
       </a>
     </div>
   </section>
@@ -775,6 +807,20 @@ const HAS_LENIS = typeof Lenis !== 'undefined';
          <img src="${uimg(w.file)}" loading="lazy" decoding="async" alt="${uAlt} — ${w.label}"/>
          <figcaption>${w.label}</figcaption>
        </figure>`).join('');
+  }
+
+  /* ================= LANDING PAGES (full-length designs) ================= */
+  const LANDING = [
+    {file:'bebe-landing',   label:'Bebe · Fashion Store Landing'},
+    {file:'novium-landing', label:'Novium · Hoverpen Product Landing'}
+  ];
+  const landing = document.getElementById('uiuxLanding');
+  if(landing){
+    landing.innerHTML = LANDING.map(l =>
+      `<a class="uiux-landing-card" href="${uimg(l.file)}" target="_blank" rel="noopener" aria-label="Open full ${l.label} design">
+         <img src="${uimg(l.file)}" loading="lazy" decoding="async" alt="${uAlt} — ${l.label}"/>
+         <figcaption><b>${l.label}</b><span class="mono">Open full ↗</span></figcaption>
+       </a>`).join('');
   }
 })();
 
@@ -964,7 +1010,7 @@ function init(){
         scrollTrigger:{trigger:el,start:'top 90%'}});
     });
     // UI/UX web dashboard cards
-    gsap.utils.toArray('.uiux-web-card').forEach(el=>{
+    gsap.utils.toArray('.uiux-web-card, .uiux-landing-card').forEach(el=>{
       gsap.from(el,{y:30,opacity:0,duration:.8,ease:'power3.out',
         scrollTrigger:{trigger:el,start:'top 88%'}});
     });
